@@ -8,7 +8,7 @@ noncomputable section
 open MeasureTheory
 namespace GlobalLightfieldTheory
 
-abbrev ComplexVector3 := Fin 3 → ℂ
+abbrev ComplexVector3 := EuclideanSpace ℂ (Fin 3)
 abbrev MaxwellField (Position : Type*) [MeasurableSpace Position] (μ : Measure Position) :=
   Lp ComplexVector3 2 μ
 
@@ -47,7 +47,7 @@ abbrev ClassicalVectorField := CartesianPoint → ComplexVector3
 noncomputable def spatialPartial (f : CartesianPoint → ℂ) (i : Fin 3) (x : CartesianPoint) : ℂ :=
   fderiv ℝ f x (Pi.single i 1)
 noncomputable def classicalCurl (E : ClassicalVectorField) (x : CartesianPoint) : ComplexVector3 :=
-  ![spatialPartial (fun y => E y 2) 1 x - spatialPartial (fun y => E y 1) 2 x,
+  !₂[spatialPartial (fun y => E y 2) 1 x - spatialPartial (fun y => E y 1) 2 x,
     spatialPartial (fun y => E y 0) 2 x - spatialPartial (fun y => E y 2) 0 x,
     spatialPartial (fun y => E y 1) 0 x - spatialPartial (fun y => E y 0) 1 x]
 noncomputable def classicalDivergence (E : ClassicalVectorField) (x : CartesianPoint) : ℂ :=

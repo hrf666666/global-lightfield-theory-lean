@@ -1,5 +1,66 @@
 {
+  "all_distinct_logged_axiom_audit_count": 83,
   "axiom_audit": {
+    "GlobalLightfieldTheory.actualModeExcitedClass_nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalLightfieldTheory.angularLambertianMode_inner_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalLightfieldTheory.angularLambertianMode_norm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalLightfieldTheory.angularLambertianTransport_ae": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalLightfieldTheory.angularLambertianTransport_ae_outgoing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalLightfieldTheory.angularLambertianTransport_exists_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalLightfieldTheory.angularLambertianTransport_neumann": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalLightfieldTheory.angularLambertianTransport_norm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalLightfieldTheory.angularLambertianTransport_resolvent_left": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalLightfieldTheory.angularLambertianTransport_resolvent_norm_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalLightfieldTheory.angularLambertianTransport_resolvent_right": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalLightfieldTheory.angularLambertianTransport_sq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "GlobalLightfieldTheory.apertureReceiver_integral": [
       "propext",
       "Classical.choice",
@@ -16,6 +77,11 @@
       "Quot.sound"
     ],
     "GlobalLightfieldTheory.blockResolvent_right": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalLightfieldTheory.boundedPhaseL2_norm_le": [
       "propext",
       "Classical.choice",
       "Quot.sound"
@@ -45,12 +111,47 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "GlobalLightfieldTheory.complexWKBPhasor_norm_le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalLightfieldTheory.complexWKBResidualE_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalLightfieldTheory.complexWKBResidualH_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalLightfieldTheory.complexWKB_L2_error": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalLightfieldTheory.complexWKB_L2_rate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "GlobalLightfieldTheory.constant_brdf_unique": [
       "propext",
       "Classical.choice",
       "Quot.sound"
     ],
+    "GlobalLightfieldTheory.countable_maxwell_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "GlobalLightfieldTheory.cubicObservation_has_stable_decoder": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalLightfieldTheory.depolarizingChannel_admissible": [
       "propext",
       "Classical.choice",
       "Quot.sound"
@@ -61,6 +162,26 @@
       "Quot.sound"
     ],
     "GlobalLightfieldTheory.event_series_remainder_norm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalLightfieldTheory.excitedModeObservation_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalLightfieldTheory.excitedMode_coefficient_stability": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalLightfieldTheory.excitedMode_has_decoder": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalLightfieldTheory.excitedMode_stable_decoder_on": [
       "propext",
       "Classical.choice",
       "Quot.sound"
@@ -76,6 +197,51 @@
       "Quot.sound"
     ],
     "GlobalLightfieldTheory.finite_data_no_full_decoder": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalLightfieldTheory.fourierCurl_inner_selfAdjoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalLightfieldTheory.fourierModeSolver_solves": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalLightfieldTheory.fourier_graph_green_inner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalLightfieldTheory.fourier_maxwell_gauss": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalLightfieldTheory.fourier_maxwell_scalar_e_coefficient_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalLightfieldTheory.fourier_maxwell_scalar_h_coefficient_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalLightfieldTheory.fourier_maxwell_scalar_source_identifiability": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalLightfieldTheory.fullModeMaterialDecoder_of_equations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalLightfieldTheory.fullModeMaterialDecoder_stable_on": [
       "propext",
       "Classical.choice",
       "Quot.sound"
@@ -115,6 +281,136 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "GlobalLightfieldTheory.latticeMaxwellProblem_has_solution_of_im_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalLightfieldTheory.latticeMaxwellProblem_solution_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalLightfieldTheory.lossless_maxwell_mode_no_uniform_inverse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalLightfieldTheory.lossyWKB_electric_nonzero_at_origin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalLightfieldTheory.lossyWKB_residualE_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalLightfieldTheory.lossyWKB_residualH_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalLightfieldTheory.maxwell_fourier_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalLightfieldTheory.maxwell_lattice_energy_gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalLightfieldTheory.maxwell_material_energy_identity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalLightfieldTheory.maxwell_phase_residual_error": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalLightfieldTheory.maxwell_receiver_coherent_intensity_error_of_residual": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalLightfieldTheory.maxwell_receiver_difference_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalLightfieldTheory.maxwell_receiver_error_of_residual": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalLightfieldTheory.maxwell_receiver_weighted_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalLightfieldTheory.maxwell_scalar_e_coefficient_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalLightfieldTheory.maxwell_scalar_h_coefficient_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalLightfieldTheory.maxwell_scalar_source_identifiability": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalLightfieldTheory.maxwell_weighted_boundary_budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalLightfieldTheory.maxwell_weighted_loss_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalLightfieldTheory.polarizedLambertianChannel_integrated_passive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalLightfieldTheory.polarizedLambertianChannel_sphere_energy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalLightfieldTheory.polarizedLambertianCosineMeasure_mass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalLightfieldTheory.polarizedLambertianOutgoing_energy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalLightfieldTheory.polarizedLambertian_integrable_illumination": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalLightfieldTheory.polarizedLambertian_scalar_reduction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalLightfieldTheory.scalarMaxwell_fullField_fiberConstant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "GlobalLightfieldTheory.vacuum_plane_wave_solution": [
       "propext",
       "Classical.choice",
@@ -122,28 +418,59 @@
     ]
   },
   "build_command": "CUDA_VISIBLE_DEVICES=\"\" HIP_VISIBLE_DEVICES=\"\" taskset -c 0-3 lake build",
-  "build_environment": "authorized bi150 CPU server",
-  "build_jobs_including_dependencies": 6330,
-  "build_log_sha256": "b4094a1d2822f662b5326dd22a69300ae98e63e9ab181a9513aac014c4823c73",
-  "canonical_sphere_to_cosine_disk_bridge": "Proved as equality of measures, from the canonical solid-angle Haar construction and derived 3D Jacobian",
+  "build_environment": "authorized bi150 CPU server; no Windows Lean build",
+  "build_jobs_including_dependencies": 6396,
+  "build_log_file": "docs/BUILD_LOG_v0.4.0.txt",
+  "build_log_sha256": "4991b1bbacfad9082c24f2231a3ae65c7c6232e135448e4c39323e075cc90cd9",
+  "canonical_sphere_to_cosine_disk_bridge": "Proved equality of the actual measures via the cone Jacobian",
+  "central_axiom_audit_count": 62,
+  "credential_scan": "No token/private-key signature in the explicit source/configuration/docs/final-log scan",
+  "earlier_default_build_attempts": [
+    {
+      "disposition": "Legacy WKB test module header and redundant test simp fixed; earlier log retained separately; not used as successful verification",
+      "exit_code": 1,
+      "log_sha256": "62462f10f7660e7425158cfa26a5c10ba37c20f937e5aef40ae1e4abbdb14931",
+      "warnings": 1
+    },
+    {
+      "disposition": "Remaining legacy mode-test header fixed; explicit 80-source module-header inventory passed before final rerun; failed log retained separately",
+      "exit_code": 1,
+      "log_sha256": "ecfd37f8094dd22caf098769888c9b14f66245f6a8b73d3bbf71a6ef40b552cd",
+      "warnings": 0
+    }
+  ],
   "exit_code": 0,
   "job_count_is_not_theorem_count": true,
   "lean_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+  "lean_runtime_version_output": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lean_source_file_count": 80,
   "lean_version": "4.36.0",
   "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "new_verified_model_classes": [
+    "Whole untruncated homogeneous strictly lossy Fourier-lattice L2 Maxwell problem: constructed existence, uniqueness, Gauss and energy gap",
+    "Actual homogeneous complex-WKB residual and classical-curl L2 error/rate under declared loss, attenuation and Green hypotheses",
+    "Actual nonlinear scalar-material-to-full-complex-mode forward map, explicit decoder and bounded excited observed-range stability",
+    "Canonical-sphere ideal depolarizing Lambertian flux/passivity and angular L2 transport with exact norm and derived resolvent/Neumann convergence"
+  ],
   "open_physical_obligations": [
-    "Scene-specific Maxwell boundary/graph realization and stability",
-    "Actual GO/WKB residual and coherence assumptions for the material/source class",
-    "Target identifiability and inverse constants for the declared physical parameter class",
-    "Authorized real-material and independent-GT paths, provenance, and protocol"
+    "Actual scene-specific spatial/weak Maxwell graph, boundary/interface and material regimes outside the strict two-loss Fourier class",
+    "General variable-medium/ray-radiance/coherence/Maxwell-to-BSDF bridge and uniform physical high-frequency hypotheses",
+    "Physical geometry/material target identification for actual finite-aperture/intensity/RGB channels and calibrated inverse constants",
+    "Authorized real-material and independent-GT paths, provenance, units, calibration and freeze-before-score protocol"
   ],
   "overall_physical_goal_complete": false,
-  "package_version": "0.3.0",
-  "proof_escape_scan": "No sorry/admit/custom axiom declaration in the 47 Lean source files",
-  "recorded_at_utc": "2026-12-02T20:01:48.577957+00:00",
+  "package_version": "0.4.0",
+  "post_build_source_manifest_check": "all 84 full SHA-256 values match the frozen build snapshot",
+  "previous_verified_commit": "a95be97844875b77de4fccc6974d95583f821444",
+  "proof_escape_scan": "No sorry/admit/unsafe/native_decide/implemented_by/skipKernelTC/custom axiom declaration in the 80 Lean files",
+  "recorded_at_local": "2026-12-03T07:07:59.634512+08:00",
+  "recorded_at_utc": "2026-12-02T23:07:59.634512+00:00",
   "schema": "global-lightfield-lean-build-receipt-v1",
+  "scoped_read_only_review": "No critical/important issue found in the bounded WKB/actual-mode hypothesis and claim review; not a full-goal certificate",
+  "source_configuration_manifest_entries": 84,
+  "source_import_closure": "all imported project modules are in the explicit source manifest",
   "source_manifest": "docs/SOURCE_SHA256.json",
-  "source_manifest_sha256": "ab7525f147b709a2ede46a334328659684d6f2f36eecbd95c7cab4720719884b",
+  "source_manifest_sha256": "957b3f5624d23241ae8183623e2584023eb306bca03b86f3c6629798c730528f",
   "validation_scope": "Lean mathematical verification only; no real-material or independent-GT validation",
   "warnings": 0
 }

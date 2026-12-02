@@ -12,6 +12,11 @@ Lean 4 formalization of mathematical models and conditional recovery theorems fo
 - Exact nonlinear fiber factorization iff a decoder exists, decoder stability on the observed range, a nonlinear globally stable inverse example, UT12/UT13 recovery budgets, and equation-residual-to-field/receiver error estimates (including quadratic coherent intensity).
 - Lambertian `ρ/π` normalization and uniqueness, including a proved equality of the canonical sphere cosine-projection measure and disk area. This connects the previously separate disk-area and polar-integral calculations to the actual S² measure.
 
+- Material-derived Maxwell energy identities with electric/magnetic loss weights, retained boundary-defect budgets, actual Fourier Green cancellation, a constructed full untruncated Z³ L² solver, uniqueness, source-linked Gauss constraints, and a lossless resonance obstruction.
+- An ideal depolarizing Lambertian Mueller kernel on the canonical sphere, with cone preservation, integrable illumination, flux/passivity and scalar-BSDF reduction. Its full angular L² scattering operator has exact norm |ρ| and, for 0≤ρ<1, a two-sided resolvent, ordinary Neumann convergence and unique transport solution.
+- Actual homogeneous complex-WKB classical curl residual identities, attenuation and finite-energy spatial field error estimates; a high-frequency rate retains uniform-loss, amplitude-derivative and boundary obligations.
+- The actual nonlinear homogeneous coefficient-to-mode Maxwell map, global identifiability on its nonzero-E/H class, an explicit rational coefficient decoder and a derived Lipschitz constant on bounded, sufficiently excited observed ranges.
+
 These are mathematical models and conditional theorems. General physical Maxwell-to-ray convergence, material/boundary stability constants, receiver calibration, and empirical validation are separate obligations. See [SCOPE_AND_LIMITATIONS.md](SCOPE_AND_LIMITATIONS.md).
 
 ## Reproducible build
@@ -35,7 +40,7 @@ All verification for the expanded theory is performed on the authorized CPU serv
 
 ## Mathematical assumptions
 
-Theorems expose their assumptions: a particular measured domain, an operator gap, a Maxwell graph/boundary contract, a global inverse modulus, or a residual bound. The library does not certify these assumptions for arbitrary real materials or scenes.
+Theorems expose their assumptions. General interfaces retain a measured domain, gap, graph/boundary contract or inverse modulus. The selected material models derive their gaps and inverse constants from actual reflectivity or constitutive-loss hypotheses; the complex-WKB class computes its residual from classical curls. None certifies arbitrary real materials or scenes. See [the Maxwell contract](docs/MAXWELL_ENERGY_AND_WKB.md).
 
 A decoder is guaranteed on the observation range. Its arbitrary default outside that range is not asserted to be continuous; noisy reconstruction is handled by the separate candidate-residual recovery theorem.
 

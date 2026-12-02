@@ -31,20 +31,20 @@ theorem axialPhasor_hasFDerivAt (ω : ℝ) (x : CartesianPoint) :
   rw [spatialPartial, (axialPhasor_hasFDerivAt ω x).fderiv]
   simp [axialPhaseArgument, mul_comm]
 
-def vacuumElectric (ω : ℝ) (x : CartesianPoint) : ComplexVector3 := ![axialPhasor ω x, 0, 0]
-def vacuumMagnetic (ω : ℝ) (x : CartesianPoint) : ComplexVector3 := ![0, axialPhasor ω x, 0]
+def vacuumElectric (ω : ℝ) (x : CartesianPoint) : ComplexVector3 := !₂[axialPhasor ω x, 0, 0]
+def vacuumMagnetic (ω : ℝ) (x : CartesianPoint) : ComplexVector3 := !₂[0, axialPhasor ω x, 0]
 
 /-- A nonzero transverse plane wave solves the interior Maxwell curl equations exactly,
 in homogeneous vacuum units ε=μ=1 and the e^(-iωt) convention. -/
 theorem vacuum_plane_wave_curl_E (ω : ℝ) (x : CartesianPoint) :
     classicalCurl (vacuumElectric ω) x = (Complex.I * (ω : ℂ)) • vacuumMagnetic ω x := by
-  funext i
+  ext i
   fin_cases i <;> simp [classicalCurl, vacuumElectric, vacuumMagnetic, spatialPartial,
     (axialPhasor_hasFDerivAt ω x).fderiv, axialPhaseArgument, mul_comm]
 
 theorem vacuum_plane_wave_curl_H (ω : ℝ) (x : CartesianPoint) :
     classicalCurl (vacuumMagnetic ω) x = -(Complex.I * (ω : ℂ)) • vacuumElectric ω x := by
-  funext i
+  ext i
   fin_cases i <;> simp [classicalCurl, vacuumElectric, vacuumMagnetic, spatialPartial,
     (axialPhasor_hasFDerivAt ω x).fderiv, axialPhaseArgument, mul_comm]
 
@@ -62,20 +62,28 @@ theorem vacuumElectric_nonzero (ω : ℝ) : vacuumElectric ω 0 0 = 1 := by
   simp [vacuumElectric, axialPhasor]
 
 theorem vacuumElectric_differentiable (ω : ℝ) : Differentiable ℝ (vacuumElectric ω) := by
-  apply differentiable_pi.mpr
-  intro i
-  fin_cases i
-  · exact fun x => (axialPhasor_hasFDerivAt ω x).differentiableAt
-  · exact differentiable_const 0
-  · exact differentiable_const 0
+  have h : Differentiable ℝ (fun x : CartesianPoint =>
+      ![axialPhasor ω x, (0 : ℂ), 0]) := by
+    apply differentiable_pi.mpr
+    intro i
+    fin_cases i
+    · exact fun x => (axialPhasor_hasFDerivAt ω x).differentiableAt
+    · exact differentiable_const 0
+    · exact differentiable_const 0
+  let e := PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 3 => ℂ)
+  exact e.symm.toContinuousLinearMap.differentiable.comp h
 
 theorem vacuumMagnetic_differentiable (ω : ℝ) : Differentiable ℝ (vacuumMagnetic ω) := by
-  apply differentiable_pi.mpr
-  intro i
-  fin_cases i
-  · exact differentiable_const 0
-  · exact fun x => (axialPhasor_hasFDerivAt ω x).differentiableAt
-  · exact differentiable_const 0
+  have h : Differentiable ℝ (fun x : CartesianPoint =>
+      ![(0 : ℂ), axialPhasor ω x, 0]) := by
+    apply differentiable_pi.mpr
+    intro i
+    fin_cases i
+    · exact differentiable_const 0
+    · exact fun x => (axialPhasor_hasFDerivAt ω x).differentiableAt
+    · exact differentiable_const 0
+  let e := PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 3 => ℂ)
+  exact e.symm.toContinuousLinearMap.differentiable.comp h
 
 /-- A homogeneous interior problem; this deliberately imposes no cavity boundary condition. -/
 def vacuumInteriorProblem (domain : Set CartesianPoint) (ω : ℝ) (hω : 0 < ω) :

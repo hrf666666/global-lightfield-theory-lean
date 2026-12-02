@@ -12,3 +12,14 @@ public import GlobalLightfieldTheory.Tests.PlaneWaveTest
 public import GlobalLightfieldTheory.Tests.AxiomAudit
 public import GlobalLightfieldTheory.Tests.HemisphereGeometryTest
 public import GlobalLightfieldTheory.Tests.HemisphereMeasureTest
+public import GlobalLightfieldTheory.Tests.ActualModeObservationTest
+public import GlobalLightfieldTheory.Tests.AngularLambertianTransportTest
+public import GlobalLightfieldTheory.Tests.ComplexWKBTest
+public import GlobalLightfieldTheory.Tests.MaxwellConstitutiveTest
+public import GlobalLightfieldTheory.Tests.MaxwellEnergyTest
+public import GlobalLightfieldTheory.Tests.MaxwellFourierTest
+public import GlobalLightfieldTheory.Tests.MaxwellLatticeTest
+public import GlobalLightfieldTheory.Tests.MaxwellModeSolverTest
+public import GlobalLightfieldTheory.Tests.MaxwellReceiverEnergyTest
+public import GlobalLightfieldTheory.Tests.PhaseBridgeTest
+public import GlobalLightfieldTheory.Tests.PolarizedLambertianTest

@@ -29,3 +29,19 @@ The source is the Global-LF unified theorem note dated 2026-11-14 and its linked
 | Empirical validation | `docs/VALIDATION_INPUTS.md` | Required inputs and restrictions documented | No empirical/independent-GT result exists for this extension |
 
 Administrative status equalities in `Scope.lean` are not physical proofs. The authoritative mathematical evidence is the compiled theorem statement and its audited Lean axiom dependencies.
+
+## Material-derived physical subclasses
+
+| Subclass / obligation | Main checked declarations | Derived conclusion | Retained scope boundary |
+|---|---|---|---|
+| Dissipative Maxwell energy | `maxwell_material_energy_identity`, `maxwell_weighted_loss_bound`, `maxwell_weighted_boundary_budget` | Explicit frequency/loss inverse bound, including boundary budget | Both electric and magnetic losses positive; actual Green domain required |
+| Full Fourier L² problem | `countable_maxwell_exists`, `maxwell_fourier_unique`, `latticeMaxwellProblem_has_solution_of_im_pos`, `fourier_maxwell_gauss` | Constructed untruncated solution, uniqueness, actual curl graph, source-linked Gauss constraints | Homogeneous Fourier model; spatial Fourier/trace correspondence not claimed |
+| No-loss obstruction | `lossless_maxwell_mode_no_uniform_inverse` | A nonzero resonant kernel rules out a universal lossless inverse estimate | Negative result, not an approximation failure to hide |
+| Receiver energy | `maxwell_receiver_error_of_residual`, `maxwell_receiver_coherent_intensity_error_of_residual` | Explicit two-channel gain/frequency, intensity amplitude factor | Bounded forward channels, not parameter recovery |
+| Computed geometric-optics residual | `complexWKBResidualE_exact`, `complexWKBResidualH_exact`, `complexWKB_L2_error`, `complexWKB_L2_rate` | Actual classical-curl residual and finite-energy error/rate in the declared complex-eikonal class | Homogeneous material, attenuation, exact reference, finite derivatives, Green compatibility and uniform high-frequency hypotheses |
+| Physical nonlinear forward map | `lossyModeObservation`, `excitedModeObservation_injective` | Constructed Maxwell coefficient-to-full-mode map is globally injective on its excited class | Full complex E,H; fixed source/mode; no RGB/intensity claim |
+| Explicit decoder and stability | `fullModeMaterialDecoder_of_equations`, `fullModeMaterialDecoder_stable_on` | Actual rational decoder and derived inverse constant | Material bounds, nonvanishing excitation, observed-range restriction |
+| Polarized ideal Lambertian | `polarizedLambertian_integrable_illumination`, `polarizedLambertian_scalar_reduction` | Canonical-sphere Mueller flux/passivity and scalar BSDF correspondence | Ideal depolarizing diffuse constitutive class |
+| Concrete angular transport | `angularLambertianTransport_norm`, `angularLambertianTransport_neumann`, `angularLambertianTransport_exists_unique` | Exact norm abs(ρ); inverse norm ≤1/(1-ρ); ordinary event-series convergence | Whole angular L², but ideal homogeneous well-mixed scattering and 0≤ρ<1 |
+
+Detailed signs, units, hypotheses and exclusions are recorded in `docs/MAXWELL_ENERGY_AND_WKB.md`. No model-subclass result closes the empirical validation gate.

@@ -1,0 +1,259 @@
+ℹ [6238/6396] Replayed GlobalLightfieldTheory.Tests.BridgeTest
+info: GlobalLightfieldTheory/Tests/BridgeTest.lean:7:0: GlobalLightfieldTheory.field_error_of_residual.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [NormedAddCommGroup X]
+  [NormedAddCommGroup Y] [NormedSpace ℂ X] [NormedSpace ℂ Y] (A : X →L[ℂ] Y) (C ε : ℝ) (hC : 0 ≤ C)
+  (hstable : ResidualStable A C) (u v : X) (source : Y) (hexact : A u = source) (hresidual : ‖A v - source‖ ≤ ε) :
+  ‖u - v‖ ≤ C * ε
+info: GlobalLightfieldTheory/Tests/BridgeTest.lean:8:0: GlobalLightfieldTheory.receiver_error_of_residual.{u_1, u_2, u_3} {X : Type u_1} {Y : Type u_2} {D : Type u_3}
+  [NormedAddCommGroup X] [NormedAddCommGroup Y] [NormedAddCommGroup D] [NormedSpace ℂ X] [NormedSpace ℂ Y]
+  [NormedSpace ℂ D] (A : X →L[ℂ] Y) (M : X →L[ℂ] D) (C ε : ℝ) (hC : 0 ≤ C) (hstable : ResidualStable A C) (u v : X)
+  (source : Y) (hexact : A u = source) (hresidual : ‖A v - source‖ ≤ ε) : ‖M u - M v‖ ≤ ‖M‖ * (C * ε)
+info: GlobalLightfieldTheory/Tests/BridgeTest.lean:9:0: GlobalLightfieldTheory.geometric_optics_rate.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [NormedAddCommGroup X]
+  [NormedAddCommGroup Y] [NormedSpace ℂ X] [NormedSpace ℂ Y] (A : ℝ → X →L[ℂ] Y) (u v : ℝ → X) (source : ℝ → Y)
+  (C C₀ : ℝ) (hC : 0 ≤ C) (p : ℕ) (hstable : ∀ (ε : ℝ), 0 < ε → ResidualStable (A ε) C)
+  (hexact : ∀ (ε : ℝ), 0 < ε → (A ε) (u ε) = source ε)
+  (hresidual : ∀ (ε : ℝ), 0 < ε → ‖(A ε) (v ε) - source ε‖ ≤ C₀ * ε ^ p) {ε : ℝ} (hε : 0 < ε) :
+  ‖u ε - v ε‖ ≤ C * C₀ * ε ^ p
+ℹ [6244/6396] Replayed GlobalLightfieldTheory.Tests.MaxwellLatticeTest
+info: GlobalLightfieldTheory/Tests/MaxwellLatticeTest.lean:48:0: GlobalLightfieldTheory.countable_maxwell_exists.{u_1} {I : Type u_1} [MeasurableSpace I] [Countable I]
+  [MeasurableSingletonClass I] (ν : Measure I) (k : I → Fin 3 → ℝ) (ω α : ℝ) (hω : 0 < ω) (hα : 0 < α) (ε μ : ℂ)
+  (hε : α ≤ ε.im) (hμ : α ≤ μ.im) (R S : ↥(MaxwellEnergyField I ν)) :
+  ∃ E H curlE curlH,
+    FourierCurlGraph ν k E curlE ∧
+      FourierCurlGraph ν k H curlH ∧
+        maxwellEnergyResidualE ω (scalarConstitutive ε) E curlH = R ∧
+          maxwellEnergyResidualH ω (scalarConstitutive μ) H curlE = S
+info: GlobalLightfieldTheory/Tests/MaxwellLatticeTest.lean:49:0: GlobalLightfieldTheory.maxwell_fourier_unique.{u_1} {I : Type u_1} [MeasurableSpace I] {ν : Measure I}
+  (k : I → Fin 3 → ℝ) (ω α : ℝ) (hω : 0 < ω) (hα : 0 < α) (ε μ : ℂ) (hε : α ≤ ε.im) (hμ : α ≤ μ.im)
+  (E₁ H₁ cE₁ cH₁ E₀ H₀ cE₀ cH₀ : ↥(MaxwellEnergyField I ν)) (hgE₁ : FourierCurlGraph ν k E₁ cE₁)
+  (hgH₁ : FourierCurlGraph ν k H₁ cH₁) (hgE₀ : FourierCurlGraph ν k E₀ cE₀) (hgH₀ : FourierCurlGraph ν k H₀ cH₀)
+  (hrE :
+    maxwellEnergyResidualE ω (scalarConstitutive ε) E₁ cH₁ = maxwellEnergyResidualE ω (scalarConstitutive ε) E₀ cH₀)
+  (hrH :
+    maxwellEnergyResidualH ω (scalarConstitutive μ) H₁ cE₁ = maxwellEnergyResidualH ω (scalarConstitutive μ) H₀ cE₀) :
+  E₁ = E₀ ∧ H₁ = H₀
+info: GlobalLightfieldTheory/Tests/MaxwellLatticeTest.lean:50:0: GlobalLightfieldTheory.maxwell_lattice_energy_gap (ω α : ℝ) (hω : 0 < ω) (hα : 0 < α) (ε μ : ℂ) (hε : α ≤ ε.im)
+  (hμ : α ≤ μ.im) (E H cE cH : ↥MaxwellLatticeField)
+  (hgE : FourierCurlGraph Measure.count maxwellLatticeWaveVector E cE)
+  (hgH : FourierCurlGraph Measure.count maxwellLatticeWaveVector H cH) :
+  ω * α * maxwellPairNorm E H ≤
+    maxwellPairNorm (maxwellEnergyResidualE ω (scalarConstitutive ε) E cH)
+      (maxwellEnergyResidualH ω (scalarConstitutive μ) H cE)
+info: GlobalLightfieldTheory/Tests/MaxwellLatticeTest.lean:51:0: GlobalLightfieldTheory.latticeMaxwellProblem_has_solution (ω α : ℝ) (hω : 0 < ω) (hα : 0 < α) (ε μ : ℂ) (hε : α ≤ ε.im)
+  (hμ : α ≤ μ.im) (J : ↥MaxwellLatticeField) : ∃ u, (latticeMaxwellProblem ω hω ε μ J).IsSolution u
+ℹ [6246/6396] Replayed GlobalLightfieldTheory.Tests.ActualModeObservationTest
+info: GlobalLightfieldTheory/Tests/ActualModeObservationTest.lean:45:0: GlobalLightfieldTheory.excitedModeObservation_injective (ω α : ℝ) (hω : 0 < ω) (hα : 0 < α) (k : Fin 3 → ℝ)
+  (source : ModeState) : Function.Injective (excitedModeObservation ω α hω hα k source)
+info: GlobalLightfieldTheory/Tests/ActualModeObservationTest.lean:46:0: GlobalLightfieldTheory.excitedMode_has_decoder (ω α : ℝ) (hω : 0 < ω) (hα : 0 < α) (k : Fin 3 → ℝ)
+  (source : ModeState) :
+  ∃ D, ∀ (p : ExcitedModeMaterial ω α hω hα k source), D (excitedModeObservation ω α hω hα k source p) = ↑↑p
+info: GlobalLightfieldTheory/Tests/ActualModeObservationTest.lean:47:0: GlobalLightfieldTheory.excitedMode_coefficient_stability (ω α mE mH Mε Mμ : ℝ) (hω : 0 < ω) (hα : 0 < α) (hmE : 0 < mE)
+  (hmH : 0 < mH) (k : Fin 3 → ℝ) (source : ModeState) (p q : ExcitedModeMaterial ω α hω hα k source)
+  (hpE : mE ≤ ‖(excitedModeObservation ω α hω hα k source p).1‖)
+  (hpH : mH ≤ ‖(excitedModeObservation ω α hω hα k source p).2‖) (hqε : ‖(↑↑q).1‖ ≤ Mε) (hqμ : ‖(↑↑q).2‖ ≤ Mμ) :
+  ‖↑↑q - ↑↑p‖ ≤
+    max ((‖fourierCurlContinuous k‖ + ω * Mε) / (ω * mE)) ((‖fourierCurlContinuous k‖ + ω * Mμ) / (ω * mH)) *
+      ‖excitedModeObservation ω α hω hα k source q - excitedModeObservation ω α hω hα k source p‖
+info: GlobalLightfieldTheory/Tests/ActualModeObservationTest.lean:48:0: GlobalLightfieldTheory.excitedMode_stable_decoder_on (ω α mE mH Mε Mμ : ℝ) (hω : 0 < ω) (hα : 0 < α) (hmE : 0 < mE)
+  (hmH : 0 < mH) (k : Fin 3 → ℝ) (source : ModeState) (A : Set (ExcitedModeMaterial ω α hω hα k source))
+  (hA :
+    ∀ p ∈ A,
+      mE ≤ ‖(excitedModeObservation ω α hω hα k source p).1‖ ∧
+        mH ≤ ‖(excitedModeObservation ω α hω hα k source p).2‖ ∧ ‖(↑↑p).1‖ ≤ Mε ∧ ‖(↑↑p).2‖ ≤ Mμ) :
+  ∃ D,
+    (∀ (p : ↑A), D (excitedModeObservation ω α hω hα k source ↑p) = ↑↑↑p) ∧
+      ∀ (u v : ModeState),
+        (u ∈ Set.range fun p => excitedModeObservation ω α hω hα k source ↑p) →
+          (v ∈ Set.range fun p => excitedModeObservation ω α hω hα k source ↑p) →
+            dist (D u) (D v) ≤
+              max ((‖fourierCurlContinuous k‖ + ω * Mε) / (ω * mE)) ((‖fourierCurlContinuous k‖ + ω * Mμ) / (ω * mH)) *
+                dist u v
+info: GlobalLightfieldTheory/Tests/ActualModeObservationTest.lean:49:0: GlobalLightfieldTheory.fullModeMaterialDecoder_on_excited (ω α : ℝ) (hω : 0 < ω) (hα : 0 < α) (k : Fin 3 → ℝ)
+  (source : ModeState) (p : ExcitedModeMaterial ω α hω hα k source) :
+  fullModeMaterialDecoder ω k source (excitedModeObservation ω α hω hα k source p) = ↑↑p
+info: GlobalLightfieldTheory/Tests/ActualModeObservationTest.lean:50:0: GlobalLightfieldTheory.fullModeMaterialDecoder_stable_on (ω α mE mH Mε Mμ : ℝ) (hω : 0 < ω) (hα : 0 < α) (hmE : 0 < mE)
+  (hmH : 0 < mH) (k : Fin 3 → ℝ) (source : ModeState) (A : Set (ExcitedModeMaterial ω α hω hα k source))
+  (hA :
+    ∀ p ∈ A,
+      mE ≤ ‖(excitedModeObservation ω α hω hα k source p).1‖ ∧
+        mH ≤ ‖(excitedModeObservation ω α hω hα k source p).2‖ ∧ ‖(↑↑p).1‖ ≤ Mε ∧ ‖(↑↑p).2‖ ≤ Mμ)
+  {u v : ModeState} (hu : u ∈ Set.range fun p => excitedModeObservation ω α hω hα k source ↑p)
+  (hv : v ∈ Set.range fun p => excitedModeObservation ω α hω hα k source ↑p) :
+  dist (fullModeMaterialDecoder ω k source u) (fullModeMaterialDecoder ω k source v) ≤
+    max ((‖fourierCurlContinuous k‖ + ω * Mε) / (ω * mE)) ((‖fourierCurlContinuous k‖ + ω * Mμ) / (ω * mH)) * dist u v
+ℹ [6248/6396] Replayed GlobalLightfieldTheory.Tests.ComplexWKBTest
+info: GlobalLightfieldTheory/Tests/ComplexWKBTest.lean:79:0: 'GlobalLightfieldTheory.complexWKBResidualE_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GlobalLightfieldTheory/Tests/ComplexWKBTest.lean:80:0: 'GlobalLightfieldTheory.complexWKBResidualH_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GlobalLightfieldTheory/Tests/ComplexWKBTest.lean:81:0: 'GlobalLightfieldTheory.complexWKBPhasor_norm_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GlobalLightfieldTheory/Tests/ComplexWKBTest.lean:82:0: 'GlobalLightfieldTheory.lossyWKB_electric_nonzero_at_origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GlobalLightfieldTheory/Tests/ComplexWKBTest.lean:83:0: 'GlobalLightfieldTheory.lossyWKB_residualE_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GlobalLightfieldTheory/Tests/ComplexWKBTest.lean:84:0: 'GlobalLightfieldTheory.lossyWKB_residualH_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6250/6396] Replayed GlobalLightfieldTheory.Tests.MaxwellConstitutiveTest
+info: GlobalLightfieldTheory/Tests/MaxwellConstitutiveTest.lean:43:0: 'GlobalLightfieldTheory.maxwell_scalar_source_identifiability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: GlobalLightfieldTheory/Tests/MaxwellConstitutiveTest.lean:44:0: 'GlobalLightfieldTheory.fourier_maxwell_scalar_source_identifiability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: GlobalLightfieldTheory/Tests/MaxwellConstitutiveTest.lean:45:0: 'GlobalLightfieldTheory.maxwell_scalar_e_coefficient_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GlobalLightfieldTheory/Tests/MaxwellConstitutiveTest.lean:46:0: 'GlobalLightfieldTheory.fourier_maxwell_scalar_e_coefficient_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: GlobalLightfieldTheory/Tests/MaxwellConstitutiveTest.lean:47:0: 'GlobalLightfieldTheory.fourier_maxwell_scalar_h_coefficient_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: GlobalLightfieldTheory/Tests/MaxwellConstitutiveTest.lean:48:0: 'GlobalLightfieldTheory.maxwell_scalar_h_coefficient_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GlobalLightfieldTheory/Tests/MaxwellConstitutiveTest.lean:49:0: 'GlobalLightfieldTheory.scalarMaxwell_fullField_fiberConstant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [6252/6396] Replayed GlobalLightfieldTheory.Tests.MaxwellEnergyTest
+info: GlobalLightfieldTheory/Tests/MaxwellEnergyTest.lean:12:0: GlobalLightfieldTheory.maxwell_material_energy_identity.{u_1} {X : Type u_1} [NormedAddCommGroup X]
+  [InnerProductSpace ℂ X] (ω : ℝ) (ε μ : X →L[ℂ] X) (E H curlE curlH : X) :
+  (inner ℂ E (maxwellEnergyResidualE ω ε E curlH)).re + (inner ℂ H (maxwellEnergyResidualH ω μ H curlE)).re +
+      maxwellGreenDefect E H curlE curlH =
+    ω * ((inner ℂ E (ε E)).im + (inner ℂ H (μ H)).im)
+info: GlobalLightfieldTheory/Tests/MaxwellEnergyTest.lean:13:0: GlobalLightfieldTheory.maxwell_loss_energy_bound.{u_1} {X : Type u_1} [NormedAddCommGroup X] [InnerProductSpace ℂ X]
+  (ω α : ℝ) (hω : 0 < ω) (hα : 0 < α) (ε μ : X →L[ℂ] X) (hε : LossyConstitutive ε α) (hμ : LossyConstitutive μ α)
+  (E H curlE curlH : X) (hGreen : maxwellGreenDefect E H curlE curlH = 0) :
+  maxwellPairNorm E H ≤
+    maxwellPairNorm (maxwellEnergyResidualE ω ε E curlH) (maxwellEnergyResidualH ω μ H curlE) / (ω * α)
+ℹ [6254/6396] Replayed GlobalLightfieldTheory.Tests.MaxwellReceiverEnergyTest
+info: GlobalLightfieldTheory/Tests/MaxwellReceiverEnergyTest.lean:91:0: 'GlobalLightfieldTheory.maxwell_receiver_weighted_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GlobalLightfieldTheory/Tests/MaxwellReceiverEnergyTest.lean:92:0: 'GlobalLightfieldTheory.maxwell_receiver_difference_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GlobalLightfieldTheory/Tests/MaxwellReceiverEnergyTest.lean:93:0: 'GlobalLightfieldTheory.maxwell_receiver_error_of_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GlobalLightfieldTheory/Tests/MaxwellReceiverEnergyTest.lean:94:0: 'GlobalLightfieldTheory.maxwell_receiver_coherent_intensity_error_of_residual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [6256/6396] Replayed GlobalLightfieldTheory.Tests.PhaseBridgeTest
+info: GlobalLightfieldTheory/Tests/PhaseBridgeTest.lean:27:0: GlobalLightfieldTheory.maxwell_phase_residual_error.{u_1} {P : Type u_1} [MeasurableSpace P] {ν : Measure P} (ω a b : ℝ)
+  (hω : 0 < ω) (ha : 0 < a) (hb : 0 < b) (ε μ : ↥(MaxwellEnergyField P ν) →L[ℂ] ↥(MaxwellEnergyField P ν))
+  (hε : LossyConstitutive ε a) (hμ : LossyConstitutive μ b) (g : P → ℂ) (hg : AEStronglyMeasurable g ν)
+  (hphase : ∀ᵐ (x : P) ∂ν, ‖g x‖ ≤ 1) (E₀ H₀ cE₀ cH₀ E₁ H₁ cE₁ cH₁ sourceE sourceH R S : ↥(MaxwellEnergyField P ν))
+  (hexactE : maxwellEnergyResidualE ω ε E₀ cH₀ = sourceE) (hexactH : maxwellEnergyResidualH ω μ H₀ cE₀ = sourceH)
+  (hGreen : maxwellGreenDefect (E₁ - E₀) (H₁ - H₀) (cE₁ - cE₀) (cH₁ - cH₀) = 0)
+  (hresE : ∀ᵐ (x : P) ∂ν, ↑↑(maxwellEnergyResidualE ω ε E₁ cH₁ - sourceE) x = g x • ↑↑R x)
+  (hresH : ∀ᵐ (x : P) ∂ν, ↑↑(maxwellEnergyResidualH ω μ H₁ cE₁ - sourceH) x = g x • ↑↑S x) :
+  maxwellWeightedNorm a b (E₁ - E₀) (H₁ - H₀) ≤ maxwellDualResidualNorm a b R S / ω
+info: GlobalLightfieldTheory/Tests/PhaseBridgeTest.lean:28:0: GlobalLightfieldTheory.maxwell_phase_receiver_error.{u_1, u_2} {P : Type u_1} {Y : Type u_2} [MeasurableSpace P]
+  {ν : Measure P} [NormedAddCommGroup Y] [NormedSpace ℂ Y] (ω a b : ℝ) (hω : 0 < ω) (ha : 0 < a) (hb : 0 < b)
+  (ε μ : ↥(MaxwellEnergyField P ν) →L[ℂ] ↥(MaxwellEnergyField P ν)) (hε : LossyConstitutive ε a)
+  (hμ : LossyConstitutive μ b) (ME MH : ↥(MaxwellEnergyField P ν) →L[ℂ] Y) (g : P → ℂ) (hg : AEStronglyMeasurable g ν)
+  (hphase : ∀ᵐ (x : P) ∂ν, ‖g x‖ ≤ 1) (E₀ H₀ cE₀ cH₀ E₁ H₁ cE₁ cH₁ sourceE sourceH R S : ↥(MaxwellEnergyField P ν))
+  (hexactE : maxwellEnergyResidualE ω ε E₀ cH₀ = sourceE) (hexactH : maxwellEnergyResidualH ω μ H₀ cE₀ = sourceH)
+  (hGreen : maxwellGreenDefect (E₁ - E₀) (H₁ - H₀) (cE₁ - cE₀) (cH₁ - cH₀) = 0)
+  (hresE : ∀ᵐ (x : P) ∂ν, ↑↑(maxwellEnergyResidualE ω ε E₁ cH₁ - sourceE) x = g x • ↑↑R x)
+  (hresH : ∀ᵐ (x : P) ∂ν, ↑↑(maxwellEnergyResidualH ω μ H₁ cE₁ - sourceH) x = g x • ↑↑S x) :
+  ‖ME E₁ + MH H₁ - (ME E₀ + MH H₀)‖ ≤ maxwellReceiverGain a b ME MH / ω * maxwellDualResidualNorm a b R S
+ℹ [6387/6396] Replayed GlobalLightfieldTheory.Tests.AngularLambertianTransportTest
+info: GlobalLightfieldTheory/Tests/AngularLambertianTransportTest.lean:81:0: 'GlobalLightfieldTheory.angularLambertianMode_inner_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GlobalLightfieldTheory/Tests/AngularLambertianTransportTest.lean:82:0: 'GlobalLightfieldTheory.angularLambertianMode_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GlobalLightfieldTheory/Tests/AngularLambertianTransportTest.lean:83:0: 'GlobalLightfieldTheory.angularLambertianTransport_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GlobalLightfieldTheory/Tests/AngularLambertianTransportTest.lean:84:0: 'GlobalLightfieldTheory.angularLambertianTransport_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GlobalLightfieldTheory/Tests/AngularLambertianTransportTest.lean:85:0: 'GlobalLightfieldTheory.angularLambertianTransport_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GlobalLightfieldTheory/Tests/AngularLambertianTransportTest.lean:86:0: 'GlobalLightfieldTheory.angularLambertianTransport_neumann' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GlobalLightfieldTheory/Tests/AngularLambertianTransportTest.lean:87:0: 'GlobalLightfieldTheory.angularLambertianTransport_exists_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [6389/6396] Replayed GlobalLightfieldTheory.Tests.PolarizedLambertianTest
+info: GlobalLightfieldTheory/Tests/PolarizedLambertianTest.lean:97:0: 'GlobalLightfieldTheory.depolarizingChannel_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GlobalLightfieldTheory/Tests/PolarizedLambertianTest.lean:98:0: 'GlobalLightfieldTheory.polarizedLambertianCosineMeasure_mass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: GlobalLightfieldTheory/Tests/PolarizedLambertianTest.lean:99:0: 'GlobalLightfieldTheory.polarizedLambertianChannel_sphere_energy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: GlobalLightfieldTheory/Tests/PolarizedLambertianTest.lean:100:0: 'GlobalLightfieldTheory.polarizedLambertianChannel_integrated_passive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: GlobalLightfieldTheory/Tests/PolarizedLambertianTest.lean:101:0: 'GlobalLightfieldTheory.polarizedLambertianOutgoing_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GlobalLightfieldTheory/Tests/PolarizedLambertianTest.lean:102:0: 'GlobalLightfieldTheory.polarizedLambertian_integrable_illumination' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: GlobalLightfieldTheory/Tests/PolarizedLambertianTest.lean:103:0: 'GlobalLightfieldTheory.polarizedLambertian_scalar_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6391/6396] Replayed GlobalLightfieldTheory.Tests.AxiomAudit
+info: GlobalLightfieldTheory/Tests/AxiomAudit.lean:6:0: 'GlobalLightfieldTheory.jonesToStokes_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GlobalLightfieldTheory/Tests/AxiomAudit.lean:7:0: 'GlobalLightfieldTheory.vacuum_plane_wave_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GlobalLightfieldTheory/Tests/AxiomAudit.lean:8:0: 'GlobalLightfieldTheory.lambertian_hemisphere_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GlobalLightfieldTheory/Tests/AxiomAudit.lean:9:0: 'GlobalLightfieldTheory.constant_brdf_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GlobalLightfieldTheory/Tests/AxiomAudit.lean:10:0: 'GlobalLightfieldTheory.lambertianKernel_outgoing' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GlobalLightfieldTheory/Tests/AxiomAudit.lean:11:0: 'GlobalLightfieldTheory.blockResolvent_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GlobalLightfieldTheory/Tests/AxiomAudit.lean:12:0: 'GlobalLightfieldTheory.blockResolvent_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GlobalLightfieldTheory/Tests/AxiomAudit.lean:13:0: 'GlobalLightfieldTheory.blockResolvent_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GlobalLightfieldTheory/Tests/AxiomAudit.lean:14:0: 'GlobalLightfieldTheory.event_series_hasSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GlobalLightfieldTheory/Tests/AxiomAudit.lean:15:0: 'GlobalLightfieldTheory.halfAbsorbingField_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GlobalLightfieldTheory/Tests/AxiomAudit.lean:16:0: 'GlobalLightfieldTheory.fiberConstant_iff_decoder' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GlobalLightfieldTheory/Tests/AxiomAudit.lean:17:0: 'GlobalLightfieldTheory.cubicObservation_has_stable_decoder' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GlobalLightfieldTheory/Tests/AxiomAudit.lean:18:0: 'GlobalLightfieldTheory.bridge_reconstruction_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GlobalLightfieldTheory/Tests/AxiomAudit.lean:19:0: 'GlobalLightfieldTheory.field_error_of_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GlobalLightfieldTheory/Tests/AxiomAudit.lean:20:0: 'GlobalLightfieldTheory.geometric_optics_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GlobalLightfieldTheory/Tests/AxiomAudit.lean:21:0: 'GlobalLightfieldTheory.finite_data_no_full_decoder' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GlobalLightfieldTheory/Tests/AxiomAudit.lean:22:0: 'GlobalLightfieldTheory.apertureReceiver_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GlobalLightfieldTheory/Tests/AxiomAudit.lean:24:0: 'GlobalLightfieldTheory.canonicalSolidAngle_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GlobalLightfieldTheory/Tests/AxiomAudit.lean:25:0: 'GlobalLightfieldTheory.event_series_remainder_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GlobalLightfieldTheory/Tests/AxiomAudit.lean:26:0: 'GlobalLightfieldTheory.coherent_receiver_error_of_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GlobalLightfieldTheory/Tests/AxiomAudit.lean:27:0: 'GlobalLightfieldTheory.coherent_intensity_not_additive' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GlobalLightfieldTheory/Tests/AxiomAudit.lean:29:0: 'GlobalLightfieldTheory.hemisphereConeDerivative_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GlobalLightfieldTheory/Tests/AxiomAudit.lean:30:0: 'GlobalLightfieldTheory.canonicalProjectedCosineMeasure_eq_disk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: GlobalLightfieldTheory/Tests/AxiomAudit.lean:31:0: 'GlobalLightfieldTheory.lambertian_canonical_sphere' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GlobalLightfieldTheory/Tests/AxiomAudit.lean:33:0: 'GlobalLightfieldTheory.maxwell_material_energy_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GlobalLightfieldTheory/Tests/AxiomAudit.lean:34:0: 'GlobalLightfieldTheory.maxwell_weighted_loss_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GlobalLightfieldTheory/Tests/AxiomAudit.lean:35:0: 'GlobalLightfieldTheory.maxwell_weighted_boundary_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GlobalLightfieldTheory/Tests/AxiomAudit.lean:36:0: 'GlobalLightfieldTheory.fourierCurl_inner_selfAdjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GlobalLightfieldTheory/Tests/AxiomAudit.lean:37:0: 'GlobalLightfieldTheory.fourier_graph_green_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GlobalLightfieldTheory/Tests/AxiomAudit.lean:38:0: 'GlobalLightfieldTheory.fourierModeSolver_solves' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GlobalLightfieldTheory/Tests/AxiomAudit.lean:39:0: 'GlobalLightfieldTheory.countable_maxwell_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GlobalLightfieldTheory/Tests/AxiomAudit.lean:40:0: 'GlobalLightfieldTheory.maxwell_fourier_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GlobalLightfieldTheory/Tests/AxiomAudit.lean:41:0: 'GlobalLightfieldTheory.fourier_maxwell_gauss' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GlobalLightfieldTheory/Tests/AxiomAudit.lean:42:0: 'GlobalLightfieldTheory.latticeMaxwellProblem_has_solution_of_im_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: GlobalLightfieldTheory/Tests/AxiomAudit.lean:43:0: 'GlobalLightfieldTheory.latticeMaxwellProblem_solution_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: GlobalLightfieldTheory/Tests/AxiomAudit.lean:44:0: 'GlobalLightfieldTheory.maxwell_lattice_energy_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GlobalLightfieldTheory/Tests/AxiomAudit.lean:45:0: 'GlobalLightfieldTheory.lossless_maxwell_mode_no_uniform_inverse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: GlobalLightfieldTheory/Tests/AxiomAudit.lean:46:0: 'GlobalLightfieldTheory.maxwell_receiver_error_of_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GlobalLightfieldTheory/Tests/AxiomAudit.lean:47:0: 'GlobalLightfieldTheory.maxwell_receiver_coherent_intensity_error_of_residual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: GlobalLightfieldTheory/Tests/AxiomAudit.lean:48:0: 'GlobalLightfieldTheory.boundedPhaseL2_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GlobalLightfieldTheory/Tests/AxiomAudit.lean:49:0: 'GlobalLightfieldTheory.maxwell_phase_residual_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GlobalLightfieldTheory/Tests/AxiomAudit.lean:50:0: 'GlobalLightfieldTheory.complexWKBResidualE_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GlobalLightfieldTheory/Tests/AxiomAudit.lean:51:0: 'GlobalLightfieldTheory.complexWKBResidualH_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GlobalLightfieldTheory/Tests/AxiomAudit.lean:52:0: 'GlobalLightfieldTheory.complexWKBPhasor_norm_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GlobalLightfieldTheory/Tests/AxiomAudit.lean:53:0: 'GlobalLightfieldTheory.complexWKB_L2_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GlobalLightfieldTheory/Tests/AxiomAudit.lean:54:0: 'GlobalLightfieldTheory.complexWKB_L2_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GlobalLightfieldTheory/Tests/AxiomAudit.lean:55:0: 'GlobalLightfieldTheory.excitedModeObservation_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GlobalLightfieldTheory/Tests/AxiomAudit.lean:56:0: 'GlobalLightfieldTheory.excitedMode_has_decoder' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GlobalLightfieldTheory/Tests/AxiomAudit.lean:57:0: 'GlobalLightfieldTheory.excitedMode_coefficient_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GlobalLightfieldTheory/Tests/AxiomAudit.lean:58:0: 'GlobalLightfieldTheory.excitedMode_stable_decoder_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GlobalLightfieldTheory/Tests/AxiomAudit.lean:59:0: 'GlobalLightfieldTheory.fullModeMaterialDecoder_of_equations' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GlobalLightfieldTheory/Tests/AxiomAudit.lean:60:0: 'GlobalLightfieldTheory.fullModeMaterialDecoder_stable_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GlobalLightfieldTheory/Tests/AxiomAudit.lean:61:0: 'GlobalLightfieldTheory.actualModeExcitedClass_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GlobalLightfieldTheory/Tests/AxiomAudit.lean:62:0: 'GlobalLightfieldTheory.polarizedLambertian_integrable_illumination' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: GlobalLightfieldTheory/Tests/AxiomAudit.lean:63:0: 'GlobalLightfieldTheory.polarizedLambertian_scalar_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GlobalLightfieldTheory/Tests/AxiomAudit.lean:64:0: 'GlobalLightfieldTheory.angularLambertianTransport_ae_outgoing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: GlobalLightfieldTheory/Tests/AxiomAudit.lean:65:0: 'GlobalLightfieldTheory.angularLambertianTransport_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GlobalLightfieldTheory/Tests/AxiomAudit.lean:66:0: 'GlobalLightfieldTheory.angularLambertianTransport_neumann' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GlobalLightfieldTheory/Tests/AxiomAudit.lean:67:0: 'GlobalLightfieldTheory.angularLambertianTransport_resolvent_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: GlobalLightfieldTheory/Tests/AxiomAudit.lean:68:0: 'GlobalLightfieldTheory.angularLambertianTransport_resolvent_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: GlobalLightfieldTheory/Tests/AxiomAudit.lean:69:0: 'GlobalLightfieldTheory.angularLambertianTransport_resolvent_norm_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: GlobalLightfieldTheory/Tests/AxiomAudit.lean:70:0: 'GlobalLightfieldTheory.angularLambertianTransport_exists_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [6393/6396] Built GlobalLightfieldTheory.Tests.MaxwellModeSolverTest (46s)
+✔ [6395/6396] Built GlobalLightfieldTheory.Tests.All (51s)
+Build completed successfully (6396 jobs).

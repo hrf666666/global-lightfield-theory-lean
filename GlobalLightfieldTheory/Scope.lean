@@ -5,12 +5,11 @@ public import Lean
 /-!
 # Formalization scope
 
-These administrative status flags are not proofs of physics.
-The conditional residual bridge and exact homogeneous plane wave are in
-Analysis/Bridge.lean and Physical/PlaneWave.lean.
-The statuses below make the boundary explicit: the project proves abstract
-algebraic consequences and leaves Maxwell bridges, experiments, and independent
-GT validation as unformalized contracts.
+These administrative flags are not proofs of physics. The general spatial
+Maxwell-to-ray/radiance certificate and empirical/independent-GT obligations
+remain open. Concrete homogeneous lossy Fourier solvability, computed complex-WKB
+residual/energy bounds, and homogeneous full-mode coefficient decoders are proved
+in their dedicated modules; those restricted results do not close the general flags.
 -/
 namespace GlobalLightfieldTheory
 
@@ -19,6 +18,7 @@ inductive FormalizationStatus
   | conditional
   | notFormalized
 
+/-- General physical spatial/ray-radiance certification, not the proved model subclasses. -/
 def maxwellBridgeStatus : FormalizationStatus := .notFormalized
 def experimentalValidationStatus : FormalizationStatus := .notFormalized
 def independentGroundTruthStatus : FormalizationStatus := .notFormalized

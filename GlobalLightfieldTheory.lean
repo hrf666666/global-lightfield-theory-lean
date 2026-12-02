@@ -29,4 +29,27 @@ public import GlobalLightfieldTheory.Analysis.IntensityBridge
 
 public import GlobalLightfieldTheory.Physical.HemisphereProjection
 
+public import GlobalLightfieldTheory.Analysis.ComplexWKBBridge
+public import GlobalLightfieldTheory.Analysis.MaxwellEnergyBridge
+public import GlobalLightfieldTheory.Analysis.MaxwellModelEnergy
+public import GlobalLightfieldTheory.Analysis.MaxwellReceiverEnergy
+public import GlobalLightfieldTheory.Analysis.PhaseContraction
+public import GlobalLightfieldTheory.Analysis.PhaseMaxwellBridge
+public import GlobalLightfieldTheory.Identifiability.ActualModeDecoder
+public import GlobalLightfieldTheory.Identifiability.ActualModeObservation
+public import GlobalLightfieldTheory.Identifiability.ActualModeStability
+public import GlobalLightfieldTheory.Identifiability.MaxwellConstitutive
+public import GlobalLightfieldTheory.Physical.AngularLambertianTransport
+public import GlobalLightfieldTheory.Physical.ComplexWKB
+public import GlobalLightfieldTheory.Physical.FourierLpLift
+public import GlobalLightfieldTheory.Physical.LatticeMaxwellProblem
+public import GlobalLightfieldTheory.Physical.MaxwellEnergy
+public import GlobalLightfieldTheory.Physical.MaxwellFourier
+public import GlobalLightfieldTheory.Physical.MaxwellFourierGauss
+public import GlobalLightfieldTheory.Physical.MaxwellFourierGraph
+public import GlobalLightfieldTheory.Physical.MaxwellLatticeSolver
+public import GlobalLightfieldTheory.Physical.MaxwellModeSolver
+public import GlobalLightfieldTheory.Physical.MaxwellWeightedEnergy
+public import GlobalLightfieldTheory.Physical.PolarizedLambertian
+
 @[expose] public section
