@@ -1,8 +1,10 @@
-import GlobalLightfieldTheory.Identifiability
-import Mathlib.Algebra.Module.LinearMap.Prod
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.NormNum
+module
+public import GlobalLightfieldTheory.Identifiability
+public import Mathlib.Algebra.Module.LinearMap.Prod
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic.NormNum
 
+@[expose] public section
 /-!
 # Combined channels and a partial-gain counterexample
 

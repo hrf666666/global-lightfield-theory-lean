@@ -29,9 +29,9 @@
 
 **Files:** Read only `lean-toolchain`, `lakefile.toml`, current `GlobalLightfieldTheory/*.lean`, the exact Mathlib files `Mathlib/Analysis/SpecificLimits/Normed.lean`, `Mathlib/MeasureTheory/Function/LpSpace/Basic.lean`, and `Mathlib/MeasureTheory/Measure/Lebesgue/VolumeOfBalls.lean`.
 
-- [ ] Confirm remote branch is based on the pushed public `main` commit and the only working directory is `/private/code/global-LF/global-lightfield-theory-lean`.
-- [ ] Record exact Mathlib theorem names for the normed geometric series and unit-ball volume.
-- [ ] Check that no project build process is already active before starting another.
+- [x] Confirm remote branch is based on the pushed public `main` commit and the only working directory is `/private/code/global-LF/global-lightfield-theory-lean`.
+- [x] Record exact Mathlib theorem names for the normed geometric series and unit-ball volume.
+- [x] Check that no project build process is already active before starting another.
 
 ### Task 2: Physical carrier and polarization model
 
@@ -49,10 +49,10 @@
 - `jonesToStokes_admissible` proves the Stokes cone by polynomial normalization.
 - `MuellerChannel` contains a real 4×4 matrix and an explicit cone-preservation proof.
 
-- [ ] Write compile examples for L² carrier instantiation and finite-dimensional Jones/Stokes values.
-- [ ] Verify the Stokes cone test fails when a purported Jones identity is absent.
-- [ ] Implement the Jones-to-Stokes map and prove its admissibility theorem without axioms.
-- [ ] Run only the affected Lake test targets on the server with CPU affinity 0–3.
+- [x] Write compile examples for L² carrier instantiation and finite-dimensional Jones/Stokes values.
+- [x] Verify the Stokes cone test fails when a purported Jones identity is absent.
+- [x] Implement the Jones-to-Stokes map and prove its admissibility theorem without axioms.
+- [x] Run only the affected Lake test targets on the server with CPU affinity 0–3.
 
 ### Task 3: Maxwell, BSDF, and receiver contracts
 
@@ -70,10 +70,10 @@
 - `BSDFKernel` has nonnegative measurable reflection and transmission kernels. Energy conservation is an explicit integral inequality over the caller-supplied cosine-weighted directional measure.
 - `Receiver` contains bounded linear maps for loaded measurements and the unloaded target, plus explicit configuration labels and a target effect.
 
-- [ ] Write fixture structures proving the interfaces can be instantiated for a finite measure space.
-- [ ] Implement the structures using only the listed files and stable Mathlib APIs.
-- [ ] Add tests that check typed source/material/boundary/receiver fields are present.
-- [ ] Run the affected Lake test targets on CPU 0–3.
+- [x] Write interface type-instantiation fixtures and a nonzero exact homogeneous Maxwell solution. The finite angular-measure material fixture is supplied by the Lambertian BSDF instance.
+- [x] Implement the structures using only the listed files and stable Mathlib APIs.
+- [x] Add tests that check typed source/material/boundary/receiver fields are present.
+- [x] Run the affected Lake test targets on CPU 0–3.
 
 ### Task 4: Lambertian normalization from projected disk measure
 
@@ -88,10 +88,10 @@
 - Define constant BRDF `fρ = ρ / Real.pi` for nonnegative reflectance.
 - Prove its cosine-weighted integral equals ρ and prove uniqueness among constant kernels when the measured outgoing reflectance equals ρ.
 
-- [ ] Write the theorem examples first and compile them to confirm the expected failures are about missing declarations.
-- [ ] Implement the volume and constant-integral proofs using the pinned Mathlib declarations.
-- [ ] Prove the uniqueness statement by nonzero-π field algebra.
-- [ ] Run the Lambertian test target on CPU 0–3.
+- [x] Write the theorem examples first and compile them to confirm the expected failures are about missing declarations.
+- [x] Implement the volume and constant-integral proofs using the pinned Mathlib declarations.
+- [x] Prove the uniqueness statement by nonzero-π field algebra.
+- [x] Run the Lambertian test target on CPU 0–3.
 
 ### Task 5: Infinite-dimensional block-contractive resolvent
 
@@ -106,10 +106,10 @@
 - The path-series representation is block-grouped by event count modulo r; the proof documents that grouping explicitly.
 
 - [ ] Write examples/tests for `r=1` contraction and the degenerate identity operator as a counterexample when q<1 is missing.
-- [ ] Prove geometric summability from `‖K^r‖<1` via Mathlib `Analysis.SpecificLimits.Normed`.
-- [ ] Prove the finite polynomial identity in a noncommutative ring; retain the existing commutative finite theorem where useful.
-- [ ] Prove solution uniqueness by applying the r-step norm bound to any null solution.
-- [ ] Build the complete root library and affected tests on CPU 0–3.
+- [x] Prove geometric summability from `‖K^r‖<1` via Mathlib `Analysis.SpecificLimits.Normed`.
+- [x] Prove the finite polynomial identity in a noncommutative ring; retain the existing commutative finite theorem where useful.
+- [x] Prove solution uniqueness by applying the r-step norm bound to any null solution.
+- [x] Build the complete root library and affected tests on CPU 0–3.
 
 ### Task 6: Nonlinear factorization and quantitative recovery / bridge error
 
@@ -125,11 +125,11 @@
 - Prove the bridge estimate from candidate residual ρ, data noise δ, forward bridge ηF, target bridge ηP: `dist (Papprox xhat) (P x*) ≤ ηP + ω (ηF + ρ + δ)`.
 - Derive the Lipschitz specialization `ηP + (ηF+ρ+δ)/γ` under `ω t ≤ t/γ`.
 
-- [ ] Add failing API-level examples for the factorization iff and error-bound composition.
-- [ ] Implement the decoder via a choice from the observed fiber and a default outside `range F`.
-- [ ] Implement the stability proof by chaining metric triangle inequalities; show each error term appears exactly once.
-- [ ] Map theorem names to UT10–UT13 in the formalization map.
-- [ ] Run all affected tests on CPU 0–3.
+- [x] Add failing API-level examples for the factorization iff and error-bound composition.
+- [x] Implement the decoder via a choice from the observed fiber and a default outside `range F`.
+- [x] Implement the stability proof by chaining metric triangle inequalities; show each error term appears exactly once.
+- [x] Map theorem names to UT10–UT13 in the formalization map.
+- [x] Run all affected tests on CPU 0–3.
 
 ### Task 7: Scope audit, complete build, and publication
 
@@ -139,8 +139,12 @@
 - Modify: `FORMALIZATION_MAP.md`
 - Modify: `CHANGELOG.md`
 
-- [ ] Mark which assumptions are mathematical hypotheses and which require future physical evidence.
-- [ ] Scan project source for `sorry`, `admit`, custom `axiom`, credential strings, generated build output, and unexpected untracked files.
-- [ ] Run full `lake build` under CPU affinity 0–3 and record exit status.
+- [x] Mark which assumptions are mathematical hypotheses and which require future physical evidence.
+- [x] Scan project source for `sorry`, `admit`, custom `axiom`, credential strings, generated build output, and unexpected untracked files.
+- [x] Run full `lake build` under CPU affinity 0–3 and record exit status.
 - [ ] Review diff and commit on `formalization-expansion`.
 - [ ] Publish through the existing repository authentication path after verifying the exact GitHub tree/commit.
+
+## Implementation audit (2026-12-03)
+
+The implementation additionally contains a canonical angular measure (4π), an exact nonzero homogeneous Maxwell solution, an integral aperture receiver, a global nonlinear inverse example, an infinite-dimensional finite-data obstruction, a Neumann truncation remainder and coherent-intensity bridge bounds. All are included in the default build and critical axiom audit. The originally planned dedicated identity-operator fixture was not added; no passing result for that fixture is claimed. The general-scene physical/empirical obligations remain open as documented in the completion audit.

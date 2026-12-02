@@ -1,5 +1,7 @@
-import GlobalLightfieldTheory.Channels
+module
+public import GlobalLightfieldTheory.Channels
 
+@[expose] public section
 /- These are algebraic fixtures, not physical or experimental validation. -/
 namespace GlobalLightfieldTheory.Tests
 

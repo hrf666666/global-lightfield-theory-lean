@@ -1,30 +1,39 @@
 # Scope and limitations
 
-## What the machine-checked core says
+## Concrete models
 
-The Lean library proves algebraic statements about abstract types and linear maps:
+`Physical/Spaces.lean` defines a real three-dimensional unit-direction sphere and L² Stokes fields over an explicit position-direction product measure. Its four-component Stokes fibers use the finite product norm; this gives a concrete Banach L² model. `Physical/CanonicalField.lean` constructs the canonical solid-angle measure from three-dimensional Euclidean volume, proves its mass is 4π, and defines the concrete Ω×S² scene field using restricted spatial volume. No unbounded point-evaluation functional is introduced on L² equivalence classes.
 
-- A constant response embeds into the chosen general BSDF interface.
-- For a ring element `K`, the finite sum identity is
-  `(1 - K) * (∑ i ∈ range n, K ^ i) = 1 - K ^ n`.
-- If `K ^ n = 0`, the finite sum is a left inverse of `1 - K` in the stated commutative ring.
-- For linear observation and target maps, kernel inclusion is equivalent to target constancy on observation fibers.
-- The kernel of a paired observation equals the intersection of the component kernels.
-- An added channel removes a particular old-dark direction when that added channel is nonzero on it.
-- A two-dimensional counterexample proves that this partial gain alone need not imply target identifiability.
+`Physical/Polarization.lean` derives the fully polarized Stokes identity from four real Jones components and proves cone admissibility. Mueller channels are actual four-dimensional linear maps with cone preservation required in their types.
 
-These statements are checked by Lean only when a build succeeds for the pinned toolchain and dependency revision.
+`Physical/Maxwell.lean` gives both L² curl graph-domain contracts and explicit coordinate formulas for the classical three-dimensional curl and divergence. The `ClassicalMaxwellProblem.IsSolution` predicate requires differentiability of E, H and the constitutive fields; this prevents the total `fderiv` operation from being mistaken for a physical derivative outside its domain. Constitutive coefficients, sources, domain and boundary predicates are explicit inputs.
 
-## What remains a contract or is not formalized
+`Physical/PlaneWave.lean` instantiates the classical Maxwell model with a nonzero, exact, transverse plane wave in homogeneous vacuum units ε=μ=1 and time convention exp(-iωt). This is an interior solution. It does not establish interface, cavity, loaded-detector or arbitrary-scene boundary conditions. The equivalence between a particular distributional H(curl) realization and the abstract L² graph relation still requires a separate domain theorem.
 
-The following are outside the current proofs:
+`Physical/BSDF.lean` specifies measurable nonnegative reflection/transmission kernels and a separate integral passivity obligation. `Physical/LambertianBSDF.lean` fills that interface using the proved ρ/π law. `Physical/Receiver.lean` supplies bounded measurement/target maps, an L² finite-aperture Riesz receiver and a nonnegative quadratic coherent-pixel response. Physical detector calibration is not inferred.
 
-- The physical interpretation of the abstract carriers as a particular `Ω × S²` function space.
-- A correct Maxwell, BSDF, interface, phase-function, polarization, or receiver implementation.
-- Boundedness, spectral-gap, or convergence hypotheses for the infinite-dimensional transport resolvent.
-- Equivalence between a linearized kernel condition and global nonlinear recovery without additional hypotheses.
-- The physical Lambertian law `f_r = ρ/π`; the Lean constructor only models constant outgoing response.
-- A Maxwell-to-geometric-optics bridge, its error bounds, or universal finite-view stable recovery.
-- Empirical validation, real-material measurements, independent ground truth, or official scoring.
+## Infinite-dimensional transport
 
-No theorem in this repository should be read as proving those obligations. In particular, an abstract `TransportModel` is an interface, and a status value of `notFormalized` is an explicit non-claim.
+`Analysis/Resolvent.lean` proves the left/right inverse and norm bound for the block resolvent under the explicit gap `‖K^r‖ ≤ q < 1`. It proves ordinary event-order Neumann summability and its equality to the block resolvent for `r>0` in a complete normed ring with norm-one identity. No finite-dimensional restriction is imposed. Existence and uniqueness of the transport solution are proved on a complete normed state space.
+
+`Physical/Attenuation.lean` provides a concrete uniform-loss L² instance and proves its gap. For a general passive transport T followed by a loss factor q, the condition `‖T‖ ≤ 1` is exposed. Row passivity of a BSDF alone is not asserted to imply L² contraction; an appropriate Schur or measure-invariance argument remains necessary for a particular scene.
+
+## Nonlinear recovery and bridges
+
+`Identifiability/Nonlinear.lean` proves decoder existence iff the target is constant on full observation fibers. A first-order Jacobian kernel condition is not substituted for this global condition. `finite_data_no_full_decoder` proves that finite linear observations cannot decode the full state on an infinite-dimensional parameter space; a physical target/parameter restriction is therefore substantive. A chosen decoder is stable on the observation range when a global target stability bound holds. Its value outside that range is arbitrary.
+
+`Identifiability/Example.lean` proves a nonlinear global stability example for F(x)=x+x³ with target x. It is a mathematical example, not a material experiment.
+
+`Identifiability/Stability.lean` proves UT12/UT13 by accounting once for each forward discrepancy, target discrepancy, candidate residual and data error. The inverse modulus is an explicit hypothesis.
+
+`Analysis/Bridge.lean` derives field error from a residual in the exact equation plus a stable-inverse estimate, then transfers that error through a bounded receiver. `Analysis/IntensityBridge.lean` also proves the quadratic intensity bound with its required amplitude factor and a counterexample to additive coherent intensity. It derives a high-frequency convergence rate from a uniform stability bound and a residual rate. This strengthens a bare output-discrepancy contract but does not prove such estimates for arbitrary Maxwell media, interfaces, caustics or receivers. Applying it to Maxwell requires an actual normed graph domain and a justified operator realization.
+
+## Lambertian law
+
+The law f_r=ρ/π is proved as the unique constant BRDF with hemispherical reflectance ρ. The normalization is proved in two ways: the projected unit disk has area π, and the polar integral of cos θ sin θ over the hemisphere equals π. Constancy/isotropy and energy reflectance define the Lambertian material class; the theorem does not claim that every real material has a constant BRDF. The equality between the canonical sphere measure and the projected cosine/spherical-chart representation is not separately formalized; both coordinate normalization calculations are checked. A complete surface-chart change-of-variables bridge remains an explicit geometry obligation.
+
+## Empirical and physical obligations
+
+No real-material replay, renderer run, GPU computation, sealed-data read, or independent-ground-truth validation has been performed in this theory extension. No paths to an authorized real-material/independent-GT validation set were supplied for this task. Such validation requires a declared source/geometry/material/receiver contract, exact authorized data paths, provenance and full SHA-256 binding, plus a protocol addressing prior blindness incidents. See `docs/VALIDATION_INPUTS.md`.
+
+The general physical goal remains open while those assumptions and validation obligations are unproved. A successful Lean build verifies the represented deductions; it does not by itself certify a real-world scene.

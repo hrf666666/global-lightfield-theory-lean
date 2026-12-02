@@ -1,40 +1,50 @@
 # Global Lightfield Theory Lean
 
-A Lean 4 formalization of selected abstract and algebraic claims from the Global Lightfield Theory. The project makes its assumptions visible and keeps theorem scope close to the mathematics represented in Lean.
+Lean 4 formalization of mathematical models and conditional recovery theorems for the Global Lightfield Theory.
 
-## Current scope
+## Checked mathematical content
 
-This project formalizes typed interfaces for a field, transport model, BSDF and observation; embeds a constant Lambertian response into an abstract BSDF interface; proves a finite geometric identity for a nilpotent event operator; and proves linear kernel criteria for first order target invariance and added observation channels. A concrete two-coordinate example shows that detecting one dark direction does not establish full target identifiability.
+- Position × unit-direction geometry, a canonical solid-angle measure of total mass 4π, measured L² Stokes fields, the Stokes cone, Jones-to-Stokes admissibility, and cone-preserving Mueller maps.
+- Classical three-dimensional frequency-domain Maxwell equations with coordinate Fréchet derivatives, constitutive tensors, divergence equations and explicit boundary predicates; a nonzero exact homogeneous-vacuum plane-wave instance.
+- L² Maxwell graph-domain contracts, measurable passive reflection/transmission kernels, a concrete Lambertian BSDF, finite-aperture Riesz receivers, and quadratic coherent pixels.
+- A Banach-ring block resolvent from `‖K^r‖ < 1`, both inverse identities, its norm bound, summability of the ordinary Neumann series, an exact truncation remainder, and existence/uniqueness on complete normed state spaces.
+- An explicitly instantiated L² uniform-loss transport whose contraction gap is proved from its definition.
+- Exact nonlinear fiber factorization iff a decoder exists, decoder stability on the observed range, a nonlinear globally stable inverse example, UT12/UT13 recovery budgets, and equation-residual-to-field/receiver error estimates (including quadratic coherent intensity).
+- Lambertian `ρ/π` normalization and uniqueness, proved both with projected-disk area and directly with the cosine-weighted polar solid-angle integral.
 
-The formalization does not establish a Maxwell-to-ray bridge, convergence for an infinite-dimensional transport operator, real-material accuracy, recovery from a universal finite set of views, or validation against independent ground truth. See [SCOPE_AND_LIMITATIONS.md](SCOPE_AND_LIMITATIONS.md) and [FORMALIZATION_MAP.md](FORMALIZATION_MAP.md).
+These are mathematical models and conditional theorems. General physical Maxwell-to-ray convergence, material/boundary stability constants, receiver calibration, and empirical validation are separate obligations. See [SCOPE_AND_LIMITATIONS.md](SCOPE_AND_LIMITATIONS.md).
 
-## Build
+## Reproducible build
 
-Requirements are pinned to Lean 4.36.0 and Mathlib 4.36.0.
+Pinned versions: **Lean 4.36.0**, **Mathlib v4.36.0** (commit `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`).
 
 ```sh
 lake exe cache get
 lake build
 ```
 
-The cache command is an optional speed-up. A clean environment can instead let Lake fetch dependencies and build them. For the server verification in this project, Lake ran under a four-core CPU affinity limit. Lake itself does not expose a `-j` flag in this version.
+The default build includes the root library, theorem examples and the axiom audit. The axiom audit prints the Lean axiom dependencies of the central theorems. Classical choice, propositional extensionality and quotient soundness are part of the standard Lean foundations; no project-specific axiom is intended.
 
-## Project layout
+For a Linux CPU-limited build:
 
-- `GlobalLightfieldTheory/Basic.lean`: abstract field, target and observation carriers.
-- `GlobalLightfieldTheory/Transport.lean`: typed transport-model interface.
-- `GlobalLightfieldTheory/Lambertian.lean`: constant-response special case of a general BSDF interface.
-- `GlobalLightfieldTheory/Resolvent.lean`: finite geometric and nilpotent inverse identities.
-- `GlobalLightfieldTheory/Identifiability.lean`: kernels, same-fiber invariance and factorization interfaces.
-- `GlobalLightfieldTheory/Channels.lean`: paired channels, partial gain, and a counterexample to full identifiability.
-- `GlobalLightfieldTheory/Scope.lean`: explicit statements of unformalized validation obligations.
-- `GlobalLightfieldTheory/Tests/`: compile-time examples for the library claims.
+```sh
+CUDA_VISIBLE_DEVICES="" HIP_VISIBLE_DEVICES="" taskset -c 0-3 lake build
+```
+
+All verification for the expanded theory is performed on the authorized CPU server. No Windows Lean build is required.
+
+## Mathematical assumptions
+
+Theorems expose their assumptions: a particular measured domain, an operator gap, a Maxwell graph/boundary contract, a global inverse modulus, or a residual bound. The library does not certify these assumptions for arbitrary real materials or scenes.
+
+A decoder is guaranteed on the observation range. Its arbitrary default outside that range is not asserted to be continuous; noisy reconstruction is handled by the separate candidate-residual recovery theorem.
+
+The detailed theorem map is in [FORMALIZATION_MAP.md](FORMALIZATION_MAP.md). The completion audit and external inputs still needed for a general physical certificate are in [docs/COMPLETION_AUDIT.md](docs/COMPLETION_AUDIT.md).
 
 ## Source theory
 
-The mathematical source is the Global-LF research note “非朗伯全域光场统一理论定理” (2026-11-14), especially UT2–UT15, together with the synthesis and gate-matrix notes dated 2026-11-13. The formalization map records what each Lean theorem covers and where it narrows or leaves the source claim conditional.
+The mathematical source is the Global-LF research note “非朗伯全域光场统一理论定理” (2026-11-14), especially UT1–UT15, together with the synthesis and gate-matrix notes dated 2026-11-13. The formalization map records the correspondence and limitations rather than treating the original prose as a proof.
 
 ## License
 
 MIT. See [LICENSE](LICENSE).
-

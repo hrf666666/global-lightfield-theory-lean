@@ -1,5 +1,7 @@
-import GlobalLightfieldTheory.Resolvent
+module
+public import GlobalLightfieldTheory.Resolvent
 
+@[expose] public section
 open GlobalLightfieldTheory
 
 example (K : ℚ) (h : K ^ 3 = 0) :

@@ -1,0 +1,12 @@
+module
+public import GlobalLightfieldTheory.Tests.BasicTest
+public import GlobalLightfieldTheory.Tests.ResolventTest
+public import GlobalLightfieldTheory.Tests.IdentifiabilityTest
+public import GlobalLightfieldTheory.Tests.ScopeTest
+public import GlobalLightfieldTheory.Tests.PhysicalFieldsTest
+public import GlobalLightfieldTheory.Tests.NonlinearIdentifiabilityTest
+public import GlobalLightfieldTheory.Tests.LambertianTest
+public import GlobalLightfieldTheory.Tests.ResolventBlockTest
+public import GlobalLightfieldTheory.Tests.BridgeTest
+public import GlobalLightfieldTheory.Tests.PlaneWaveTest
+public import GlobalLightfieldTheory.Tests.AxiomAudit

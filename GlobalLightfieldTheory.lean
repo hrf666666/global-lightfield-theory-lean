@@ -1,7 +1,30 @@
-import GlobalLightfieldTheory.Basic
-import GlobalLightfieldTheory.Transport
-import GlobalLightfieldTheory.Lambertian
-import GlobalLightfieldTheory.Scope
-import GlobalLightfieldTheory.Resolvent
-import GlobalLightfieldTheory.Identifiability
-import GlobalLightfieldTheory.Channels
+module
+public import GlobalLightfieldTheory.Basic
+public import GlobalLightfieldTheory.Transport
+public import GlobalLightfieldTheory.Lambertian
+public import GlobalLightfieldTheory.Scope
+public import GlobalLightfieldTheory.Resolvent
+public import GlobalLightfieldTheory.Identifiability
+public import GlobalLightfieldTheory.Channels
+
+public import GlobalLightfieldTheory.Physical.Spaces
+public import GlobalLightfieldTheory.Physical.Polarization
+public import GlobalLightfieldTheory.Physical.Maxwell
+public import GlobalLightfieldTheory.Physical.BSDF
+public import GlobalLightfieldTheory.Physical.Receiver
+public import GlobalLightfieldTheory.Physical.Lambertian
+public import GlobalLightfieldTheory.Physical.Attenuation
+public import GlobalLightfieldTheory.Physical.PlaneWave
+public import GlobalLightfieldTheory.Analysis.Resolvent
+public import GlobalLightfieldTheory.Analysis.Bridge
+public import GlobalLightfieldTheory.Identifiability.Nonlinear
+public import GlobalLightfieldTheory.Identifiability.Stability
+public import GlobalLightfieldTheory.Physical.LambertianBSDF
+public import GlobalLightfieldTheory.Identifiability.Example
+
+public import GlobalLightfieldTheory.Identifiability.Obstruction
+
+public import GlobalLightfieldTheory.Physical.CanonicalField
+public import GlobalLightfieldTheory.Analysis.IntensityBridge
+
+@[expose] public section

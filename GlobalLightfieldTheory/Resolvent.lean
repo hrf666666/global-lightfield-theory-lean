@@ -1,6 +1,8 @@
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Tactic.Ring
+module
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Tactic.Ring
 
+@[expose] public section
 /-!
 # Truncated resolvent/path expansion identities
 

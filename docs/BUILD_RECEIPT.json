@@ -1,0 +1,132 @@
+{
+  "axiom_audit": {
+    "GlobalLightfieldTheory.apertureReceiver_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalLightfieldTheory.blockResolvent_left": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalLightfieldTheory.blockResolvent_norm_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalLightfieldTheory.blockResolvent_right": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalLightfieldTheory.bridge_reconstruction_lipschitz": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalLightfieldTheory.canonicalSolidAngle_mass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalLightfieldTheory.coherent_intensity_not_additive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalLightfieldTheory.coherent_receiver_error_of_residual": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalLightfieldTheory.constant_brdf_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalLightfieldTheory.cubicObservation_has_stable_decoder": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalLightfieldTheory.event_series_hasSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalLightfieldTheory.event_series_remainder_norm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalLightfieldTheory.fiberConstant_iff_decoder": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalLightfieldTheory.field_error_of_residual": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalLightfieldTheory.finite_data_no_full_decoder": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalLightfieldTheory.geometric_optics_rate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalLightfieldTheory.halfAbsorbingField_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalLightfieldTheory.jonesToStokes_admissible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalLightfieldTheory.lambertianKernel_outgoing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalLightfieldTheory.lambertian_hemisphere_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalLightfieldTheory.vacuum_plane_wave_solution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "build_command": "CUDA_VISIBLE_DEVICES=\"\" HIP_VISIBLE_DEVICES=\"\" taskset -c 0-3 lake build",
+  "build_environment": "authorized bi150 CPU server",
+  "build_jobs_including_dependencies": 6310,
+  "build_log_sha256": "d1b0f0af5d6ce2f69af84e2db090f9d169bc653694329c18f146bba3c4fe996e",
+  "exit_code": 0,
+  "job_count_is_not_theorem_count": true,
+  "lean_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+  "lean_version": "4.36.0",
+  "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "open_physical_obligations": [
+    "Scene-specific Maxwell boundary/graph realization and stability",
+    "Actual GO/WKB residual and coherence assumptions for the material/source class",
+    "Canonical-sphere to projected-cosine/chart measure correspondence",
+    "Authorized real-material and independent-GT paths, provenance, and protocol"
+  ],
+  "overall_physical_goal_complete": false,
+  "proof_escape_scan": "No sorry/admit/custom axiom declaration in the 37 source files",
+  "recorded_at_utc": "2026-12-02T18:34:38.379088+00:00",
+  "schema": "global-lightfield-lean-build-receipt-v1",
+  "source_manifest": "docs/SOURCE_SHA256.json",
+  "source_manifest_sha256": "1fa19aa4f4c8db0646c51b5296ee17ee0c6e6d481916dc9f64cbc786fb753627",
+  "validation_scope": "Lean mathematical verification only; no real-material or independent-GT validation",
+  "warnings": 0
+}

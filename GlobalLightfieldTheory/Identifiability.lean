@@ -1,5 +1,7 @@
-import Mathlib.Algebra.Module.LinearMap.Basic
+module
+public import Mathlib.Algebra.Module.LinearMap.Basic
 
+@[expose] public section
 /-!
 # Kernel-based identifiability interfaces
 

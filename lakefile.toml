@@ -1,6 +1,6 @@
 name = "global_lightfield_theory_lean"
-version = "0.1.0"
-defaultTargets = ["GlobalLightfieldTheory"]
+version = "0.2.0"
+defaultTargets = ["GlobalLightfieldTheory", "GlobalLightfieldTheory.Tests.All"]
 
 [[require]]
 name = "mathlib"

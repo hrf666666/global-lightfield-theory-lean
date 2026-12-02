@@ -1,5 +1,7 @@
-import Lean
+module
+public import Lean
 
+@[expose] public section
 /-!
 # Abstract transport interface
 

@@ -1,0 +1,25 @@
+module
+public import GlobalLightfieldTheory
+@[expose] public section
+#print axioms GlobalLightfieldTheory.jonesToStokes_admissible
+#print axioms GlobalLightfieldTheory.vacuum_plane_wave_solution
+#print axioms GlobalLightfieldTheory.lambertian_hemisphere_integral
+#print axioms GlobalLightfieldTheory.constant_brdf_unique
+#print axioms GlobalLightfieldTheory.lambertianKernel_outgoing
+#print axioms GlobalLightfieldTheory.blockResolvent_left
+#print axioms GlobalLightfieldTheory.blockResolvent_right
+#print axioms GlobalLightfieldTheory.blockResolvent_norm_le
+#print axioms GlobalLightfieldTheory.event_series_hasSum
+#print axioms GlobalLightfieldTheory.halfAbsorbingField_unique
+#print axioms GlobalLightfieldTheory.fiberConstant_iff_decoder
+#print axioms GlobalLightfieldTheory.cubicObservation_has_stable_decoder
+#print axioms GlobalLightfieldTheory.bridge_reconstruction_lipschitz
+#print axioms GlobalLightfieldTheory.field_error_of_residual
+#print axioms GlobalLightfieldTheory.geometric_optics_rate
+#print axioms GlobalLightfieldTheory.finite_data_no_full_decoder
+#print axioms GlobalLightfieldTheory.apertureReceiver_integral
+
+#print axioms GlobalLightfieldTheory.canonicalSolidAngle_mass
+#print axioms GlobalLightfieldTheory.event_series_remainder_norm
+#print axioms GlobalLightfieldTheory.coherent_receiver_error_of_residual
+#print axioms GlobalLightfieldTheory.coherent_intensity_not_additive

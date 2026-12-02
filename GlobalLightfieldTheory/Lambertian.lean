@@ -1,5 +1,7 @@
-import Lean
+module
+public import Lean
 
+@[expose] public section
 /-!
 # Lambertian inclusion
 

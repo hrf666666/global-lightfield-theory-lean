@@ -1,8 +1,13 @@
-import Lean
+module
+public import Lean
 
+@[expose] public section
 /-!
 # Formalization scope
 
+These administrative status flags are not proofs of physics.
+The conditional residual bridge and exact homogeneous plane wave are in
+Analysis/Bridge.lean and Physical/PlaneWave.lean.
 The statuses below make the boundary explicit: the project proves abstract
 algebraic consequences and leaves Maxwell bridges, experiments, and independent
 GT validation as unformalized contracts.
