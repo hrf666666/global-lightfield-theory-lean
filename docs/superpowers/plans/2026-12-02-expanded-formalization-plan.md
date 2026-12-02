@@ -143,7 +143,7 @@
 - [x] Scan project source for `sorry`, `admit`, custom `axiom`, credential strings, generated build output, and unexpected untracked files.
 - [x] Run full `lake build` under CPU affinity 0–3 and record exit status.
 - [x] Review diff and commit on `formalization-expansion`.
-- [ ] Publish through the existing repository authentication path after verifying the exact GitHub tree/commit.
+- [x] Publish through the existing repository authentication path after verifying the exact GitHub tree/commit.
 
 ## Implementation audit (2026-12-03)
 

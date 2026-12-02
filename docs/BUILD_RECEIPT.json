@@ -25,6 +25,11 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "GlobalLightfieldTheory.canonicalProjectedCosineMeasure_eq_disk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "GlobalLightfieldTheory.canonicalSolidAngle_mass": [
       "propext",
       "Classical.choice",
@@ -85,12 +90,22 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "GlobalLightfieldTheory.hemisphereConeDerivative_det": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "GlobalLightfieldTheory.jonesToStokes_admissible": [
       "propext",
       "Classical.choice",
       "Quot.sound"
     ],
     "GlobalLightfieldTheory.lambertianKernel_outgoing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GlobalLightfieldTheory.lambertian_canonical_sphere": [
       "propext",
       "Classical.choice",
       "Quot.sound"
@@ -108,8 +123,9 @@
   },
   "build_command": "CUDA_VISIBLE_DEVICES=\"\" HIP_VISIBLE_DEVICES=\"\" taskset -c 0-3 lake build",
   "build_environment": "authorized bi150 CPU server",
-  "build_jobs_including_dependencies": 6310,
-  "build_log_sha256": "d1b0f0af5d6ce2f69af84e2db090f9d169bc653694329c18f146bba3c4fe996e",
+  "build_jobs_including_dependencies": 6330,
+  "build_log_sha256": "b4094a1d2822f662b5326dd22a69300ae98e63e9ab181a9513aac014c4823c73",
+  "canonical_sphere_to_cosine_disk_bridge": "Proved as equality of measures, from the canonical solid-angle Haar construction and derived 3D Jacobian",
   "exit_code": 0,
   "job_count_is_not_theorem_count": true,
   "lean_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
@@ -118,15 +134,16 @@
   "open_physical_obligations": [
     "Scene-specific Maxwell boundary/graph realization and stability",
     "Actual GO/WKB residual and coherence assumptions for the material/source class",
-    "Canonical-sphere to projected-cosine/chart measure correspondence",
+    "Target identifiability and inverse constants for the declared physical parameter class",
     "Authorized real-material and independent-GT paths, provenance, and protocol"
   ],
   "overall_physical_goal_complete": false,
-  "proof_escape_scan": "No sorry/admit/custom axiom declaration in the 37 source files",
-  "recorded_at_utc": "2026-12-02T18:34:38.379088+00:00",
+  "package_version": "0.3.0",
+  "proof_escape_scan": "No sorry/admit/custom axiom declaration in the 47 Lean source files",
+  "recorded_at_utc": "2026-12-02T20:01:48.577957+00:00",
   "schema": "global-lightfield-lean-build-receipt-v1",
   "source_manifest": "docs/SOURCE_SHA256.json",
-  "source_manifest_sha256": "1fa19aa4f4c8db0646c51b5296ee17ee0c6e6d481916dc9f64cbc786fb753627",
+  "source_manifest_sha256": "ab7525f147b709a2ede46a334328659684d6f2f36eecbd95c7cab4720719884b",
   "validation_scope": "Lean mathematical verification only; no real-material or independent-GT validation",
   "warnings": 0
 }

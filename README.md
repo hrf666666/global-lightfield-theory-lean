@@ -10,7 +10,7 @@ Lean 4 formalization of mathematical models and conditional recovery theorems fo
 - A Banach-ring block resolvent from `‖K^r‖ < 1`, both inverse identities, its norm bound, summability of the ordinary Neumann series, an exact truncation remainder, and existence/uniqueness on complete normed state spaces.
 - An explicitly instantiated L² uniform-loss transport whose contraction gap is proved from its definition.
 - Exact nonlinear fiber factorization iff a decoder exists, decoder stability on the observed range, a nonlinear globally stable inverse example, UT12/UT13 recovery budgets, and equation-residual-to-field/receiver error estimates (including quadratic coherent intensity).
-- Lambertian `ρ/π` normalization and uniqueness, proved both with projected-disk area and directly with the cosine-weighted polar solid-angle integral.
+- Lambertian `ρ/π` normalization and uniqueness, including a proved equality of the canonical sphere cosine-projection measure and disk area. This connects the previously separate disk-area and polar-integral calculations to the actual S² measure.
 
 These are mathematical models and conditional theorems. General physical Maxwell-to-ray convergence, material/boundary stability constants, receiver calibration, and empirical validation are separate obligations. See [SCOPE_AND_LIMITATIONS.md](SCOPE_AND_LIMITATIONS.md).
 

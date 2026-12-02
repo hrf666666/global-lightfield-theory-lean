@@ -30,7 +30,7 @@
 
 ## Lambertian law
 
-The law f_r=ρ/π is proved as the unique constant BRDF with hemispherical reflectance ρ. The normalization is proved in two ways: the projected unit disk has area π, and the polar integral of cos θ sin θ over the hemisphere equals π. Constancy/isotropy and energy reflectance define the Lambertian material class; the theorem does not claim that every real material has a constant BRDF. The equality between the canonical sphere measure and the projected cosine/spherical-chart representation is not separately formalized; both coordinate normalization calculations are checked. A complete surface-chart change-of-variables bridge remains an explicit geometry obligation.
+The law f_r=ρ/π is proved as the unique constant BRDF with hemispherical reflectance ρ. The normalization is proved in two ways: the projected unit disk has area π, and the polar integral of cos θ sin θ over the hemisphere equals π. Constancy/isotropy and energy reflectance define the Lambertian material class; the theorem does not claim that every real material has a constant BRDF. The sphere-to-disk bridge is now proved, rather than assumed: `HemisphereProjection.lean` establishes equality between canonical cosine-weighted solid angle pushed through orthographic projection and the unit-disk area measure. The proof uses a bijective upper-hemisphere graph, the derived three-dimensional cone Jacobian r²/z, an actual Euclidean-volume-preserving coordinate split, and the radial moment 1/3. `lambertian_canonical_sphere` therefore proves normalization directly on the canonical S² measure. The equatorial contribution has zero cosine weight; the graph itself uses the open upper hemisphere.
 
 ## Empirical and physical obligations
 

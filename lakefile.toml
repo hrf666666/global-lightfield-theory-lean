@@ -1,5 +1,5 @@
 name = "global_lightfield_theory_lean"
-version = "0.2.0"
+version = "0.3.0"
 defaultTargets = ["GlobalLightfieldTheory", "GlobalLightfieldTheory.Tests.All"]
 
 [[require]]

@@ -23,3 +23,7 @@ public import GlobalLightfieldTheory
 #print axioms GlobalLightfieldTheory.event_series_remainder_norm
 #print axioms GlobalLightfieldTheory.coherent_receiver_error_of_residual
 #print axioms GlobalLightfieldTheory.coherent_intensity_not_additive
+
+#print axioms GlobalLightfieldTheory.hemisphereConeDerivative_det
+#print axioms GlobalLightfieldTheory.canonicalProjectedCosineMeasure_eq_disk
+#print axioms GlobalLightfieldTheory.lambertian_canonical_sphere

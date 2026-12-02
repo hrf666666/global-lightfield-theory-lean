@@ -10,3 +10,5 @@ public import GlobalLightfieldTheory.Tests.ResolventBlockTest
 public import GlobalLightfieldTheory.Tests.BridgeTest
 public import GlobalLightfieldTheory.Tests.PlaneWaveTest
 public import GlobalLightfieldTheory.Tests.AxiomAudit
+public import GlobalLightfieldTheory.Tests.HemisphereGeometryTest
+public import GlobalLightfieldTheory.Tests.HemisphereMeasureTest

@@ -27,4 +27,6 @@ public import GlobalLightfieldTheory.Identifiability.Obstruction
 public import GlobalLightfieldTheory.Physical.CanonicalField
 public import GlobalLightfieldTheory.Analysis.IntensityBridge
 
+public import GlobalLightfieldTheory.Physical.HemisphereProjection
+
 @[expose] public section
