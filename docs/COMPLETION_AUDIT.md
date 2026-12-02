@@ -13,7 +13,7 @@ This audit preserves the full goal. It distinguishes proved mathematical deducti
 | Quantitative target stability | Modulus/Lipschitz recovery budget and stable decoder on range | Conditional theorem implemented; uniform physical inverse constant open |
 | Physical Lambertian normalization | Disk-area and polar-integral derivations of π; constant-BRDF uniqueness; passive BSDF instance | Mathematical Lambertian material-class law implemented |
 | Real-material and independent-GT validation | No authorized data paths or independent protocol supplied | Not executed; remains open |
-| Publish verified expanded repository | Full build, axiom audit, source/credential scan and commit/remote verification required | Full root/example/axiom build passed; see BUILD_RECEIPT.json; publication is verified by the remote commit |
+| Publish verified expanded repository | Full build, axiom audit, source/credential scan and commit/remote verification required | Full root/example/axiom build passed; see BUILD_RECEIPT.json; this expansion is not yet published (see PUBLICATION_STATUS.md) |
 
 Additional geometry obligation: the sphere-to-projected-cosine/spherical-coordinate measure correspondence is not yet separately formalized.
 
